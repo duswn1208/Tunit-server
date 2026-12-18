@@ -52,3 +52,12 @@ src/main/resources/firebase-service-account.json
 application.yml
 
 /src/generated/prisma
+
+### Node ###
+node_modules/
+
+### macOS ###
+.DS_Store
+
+### Logs ###
+*.log
