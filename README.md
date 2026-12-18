@@ -39,7 +39,7 @@
 ## ✨ 주요 기능
 
 ### 1️⃣ 사용자 관리
-- 소셜 로그인 (Naver, Kakao, Google, Apple OAuth2) — `provider + providerId` 조합으로 사용자 식별
+- 소셜 로그인 (Naver, Kakao OAuth2) — `provider + providerId` 조합으로 사용자 식별
 - 학생/튜터/관리자 역할 (`STUDENT`, `TUTOR`, `ADMIN`)
 - 세션 기반 인증, `@LoginUser`로 컨트롤러에서 세션 사용자 주입
 
@@ -267,7 +267,7 @@ tunit/
 - Java 17
 - PostgreSQL (로컬은 `docker compose --profile local up postgres` 로 실행 가능)
 - Firebase 프로젝트 서비스 계정 키 (FCM 사용 시)
-- OAuth2 클라이언트 ID/Secret (Naver, Kakao, Google, Apple)
+- OAuth2 클라이언트 ID/Secret (Naver, Kakao)
 
 ### 1. 저장소 클론
 ```bash
@@ -318,7 +318,7 @@ docker compose up --build app
 |------|------|
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | PostgreSQL 접속 정보 |
 | `SERVICE_URL_WEB`, `SERVICE_URL_SERVER` | 프론트/서버 URL (OAuth redirect, CORS origin) |
-| `NAVER_CLIENT_ID/SECRET`, `KAKAO_CLIENT_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET`, `APPLE_CLIENT_ID/SECRET` | OAuth2 클라이언트 |
+| `NAVER_CLIENT_ID/SECRET`, `KAKAO_CLIENT_ID/SECRET` | OAuth2 클라이언트 |
 | `FIREBASE_CONFIG_BASE64` 또는 `FIREBASE_CONFIG_PATH` | Firebase 서비스 계정 (base64 문자열 또는 파일 경로, 예: Render Secret File) |
 | `PORT` | 서버 포트 (기본 8080) |
 
