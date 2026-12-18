@@ -203,6 +203,19 @@ ALTER TABLE lesson_reservation
     WHERE (status IN ('REQUESTED', 'ACTIVE', 'COMPLETED'));
 ```
 
+#### Kafka → DB 제약으로 전환한 이유
+초기에는 동시 예약 충돌을 막기 위해 레슨 예약 요청을 **Kafka**(로컬은 Redpanda)로 보내고, 단일 파티션·단일 컨슈머로 순서대로 처리했습니다.
+이후 다음 이유로 Kafka를 제거하고 위 DB 제약으로 대체했습니다.
+
+| | Kafka 방식 (이전) | DB 제약 방식 (현재) |
+|---|---|---|
+| 동시성 보장 | 단일 파티션·단일 컨슈머로 요청을 직렬화 (우회적) | PostgreSQL `EXCLUDE` 제약이 직접 차단 |
+| 충돌 판정 범위 | 시작 시간 중심 | 시간 **범위** 겹침까지 차단 |
+| 응답 방식 | fire-and-forget (요청 결과를 바로 알 수 없음) | 컨트롤러가 처리 후 즉시 성공/실패 응답 |
+| 운영 부담 | 브로커 별도 운영 필요 | 추가 인프라 없음 (무료 호스팅 환경에 적합) |
+
+변경 시 `spring-kafka` 의존성, `kafka` 패키지, Redpanda compose 서비스, Kafka 설정을 모두 제거했습니다.
+
 ### 4. 비회원 예약 (매직 링크)
 - 로그인 없이 체험 레슨 예약 생성 (`ReservationSource.GUEST`)
 - JWT로 서명한 토큰 링크로 예약 조회 및 승인/거절
